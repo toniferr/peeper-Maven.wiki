@@ -1,4 +1,4 @@
-##Getting started with Maven
+## Getting started with Maven
 
 ### Create Java project
 
