@@ -1,0 +1,1 @@
+http://maven.apache.org/ref/3.6.3/plugin-management.html
