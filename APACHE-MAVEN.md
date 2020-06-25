@@ -1,0 +1,2 @@
+Apache Maven es una herramienta de gestión y comprensión de proyectos de software. 
+Basado en el concepto de un modelo de objeto de proyecto (POM), Maven puede administrar la construcción, los informes y la documentación de un proyecto a partir de una información central.
