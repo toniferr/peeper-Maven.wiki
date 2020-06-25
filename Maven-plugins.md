@@ -1,4 +1,4 @@
-## Maven Clean Plugin
+* ## Maven Clean Plugin
 Maven Clean Plugin, como su nombre lo indica, intenta limpiar los archivos y directorios generados por Maven durante su construcción. Si bien hay complementos que generan archivos adicionales, Clean Plugin supone que estos archivos se generan dentro del directorio target.
 
 
@@ -39,7 +39,7 @@ Si por alguna razón, agregar clean a la línea de comandos no es una opción, C
   </build>
 ```
 
-## Maven Compiler Plugin
+* ## Maven Compiler Plugin
 El complemento del compilador se utiliza para compilar las fuentes de su proyecto. Desde 3.0, el compilador predeterminado es javax.tools.JavaCompiler (si está utilizando java 1.6) y se utiliza para compilar fuentes Java. Si desea forzar el complemento utilizando javac , debe configurar la opción del complemento forceJavacCompilerUse .
 
 También tenga en cuenta que actualmente la configuración de source predeterminada es 1.6 y la configuración de target predeterminada es 1.6, independientemente del JDK con el que ejecuta Maven.
@@ -60,7 +60,7 @@ compiler:testCompile
 Está vinculado a la fase de compilación de prueba y se utiliza para compilar los archivos fuente de prueba.
 
 
-## Maven Resources Plugin
+* ## Maven Resources Plugin
 Maven Resources Plugin maneja la copia de los recursos del proyecto en el directorio target. Hay dos tipos diferentes de recursos: recursos principales y recursos de prueba. La diferencia es que los recursos principales son los recursos asociados al código fuente principal, mientras que los recursos de prueba están asociados al código fuente de prueba.
 
 Por lo tanto, esto permite la separación de recursos para el código fuente principal y sus pruebas unitarias.
@@ -91,7 +91,7 @@ Copia recursos en un directorio de salida.
 Este objetivo requiere que configure los recursos que se copiarán y especifique outputDirectory.
 
 
-## Maven Surefire Plugin
+* ## Maven Surefire Plugin
 Surefire Plugin se utiliza durante la testfase del ciclo de vida de la compilación para ejecutar las pruebas unitarias de una aplicación. 
 Genera informes en dos formatos de archivo diferentes:
 - Archivos de texto sin formato ( *.txt)
@@ -105,7 +105,7 @@ Los informes XML generados por los complementos heredados (versiones hasta 2.22.
 Sin embargo, dos versiones de complementos (2.22.1 y 3.0.0-M1) generan informes XML 3.0 y aún se refieren al esquema heredado. 
 Los proyectos que esperan informes XML validados por el esquema XSD, herramientas, por ejemplo, xUnit, no deben usar las versiones 2.22.1 y 3.0.0-M1 del complemento Surefire.
 
-###Resumen de objetivos
+### Resumen de objetivos
 El complemento Surefire tiene un solo objetivo:
 
 ```
@@ -114,7 +114,7 @@ surefire:test
 Ejecuta las pruebas unitarias de una aplicación.
 
 
-## Maven JAR Plugin
+* ## Maven JAR Plugin
 Este complemento proporciona la capacidad de construir jars. Si desea firmar frascos, utilice el complemento Maven Jarsigner.
 
 ```
@@ -128,10 +128,10 @@ jar:test-jar
 Crea un archivo jar para las clases de prueba de tu proyecto.
 
 
-## Maven Deploy Plugin
+* ## Maven Deploy Plugin
 Maven Deploy Plugin tiene dos funciones básicas. En la mayoría de las compilaciones de proyectos, la fase de implementación del ciclo de vida de la compilación se implementa mediante la deploy:deploy mojo. Además, los artefactos que no se crean con Maven se pueden agregar a cualquier repositorio remoto mediante el deploy:deploy-file mojo.
 
-###El deploy:deploy Mojo
+### El deploy:deploy Mojo
 En la mayoría de los casos, este mojo se invoca cuando llama a la fase de deploy del ciclo de vida de compilación predeterminado.
 
 Para habilitar este mojo para que funcione, debe incluir un POM de sección <distributionManagement /> válido , que como mínimo proporciona un <repository/> que define la ubicación del repositorio remoto para su artefacto. Para separar los artefactos de la instantánea de los artefactos de la versión, también puede especificar una ubicación <snapshotRepository /> . Finalmente, para implementar un sitio web del proyecto, también debe especificar una sección <site/> aquí. También es importante tener en cuenta que esta sección se puede heredar, lo que le permite especificar la ubicación de implementación una vez para un conjunto de proyectos relacionados.
@@ -171,7 +171,7 @@ Una vez que haya configurado la información de implementación del repositorio,
 mvn deploy
 ```
 
-###El deploy:deploy-file Mojo
+### El deploy:deploy-file Mojo
 
 El despliegue: deploy-file mojo se usa principalmente para desplegar artefactos para los que Maven no construyó. El equipo de desarrollo del proyecto puede proporcionar o no un POM para el artefacto, y en algunos casos es posible que desee implementar el artefacto en un repositorio remoto interno. El archivo de implementación de mojo proporciona una funcionalidad que cubre todos estos casos de uso y ofrece una amplia gama de configuraciones para generar un POM sobre la marcha. Además, puede especificar qué diseño usa su repositorio. La declaración de uso completa del archivo de implementación mojo se puede describir como:
 
@@ -196,7 +196,7 @@ el archivo de artefactos para desplegar
 El grupo, artefacto, versión y empaquetado del archivo a desplegar. Estos pueden tomarse del archivo pomFile especificado y anularse o especificarse utilizando la línea de comando. Cuando el pomFile contiene una sección principal , el groupId del padre se puede considerar si el groupId no se especifica más para el proyecto actual o en la línea de comando.
 la información del repositorio: la url para implementar y la asignación de repositoryId a una sección del servidor en el archivo settings.xml. Si no especifica un ID de repositorio, Maven intentará extraer la información de autenticación utilizando el id 'repositorio remoto'.
 
-## Maven Site Plugin
+* ## Maven Site Plugin
 
 Para poner contenido adicional (por ejemplo, documentación, recursos, etc.) en su sitio. Si desea cambiar los menús, migas de pan, enlaces o logotipos en sus páginas, debe agregar y configurar un descriptor del sitio. También puede dejar que Maven genere algunos informes, basados ​​en el contenido de su POM.
 
@@ -214,7 +214,7 @@ Nota: Si tiene un proyecto de varios módulos, los enlaces entre los módulos pa
 Nota: Por razones de rendimiento, Maven compara las marcas de tiempo de los archivos generados y los documentos de origen correspondientes, y solo regenera los documentos que han cambiado desde la última compilación. Sin embargo, esto solo se aplica a los documentos fuente de documentación (apt, xdoc, ...). Si cambia algo en su site.xml , cualquier sección relevante en su pom, o cualquier propiedad relevante o archivo de recursos, debe generar el sitio desde cero para asegurarse de que todas las referencias y enlaces sean correctos.
 
 
-###Implementar un sitio
+### Implementar un sitio
 El elemento <id> identifica el repositorio, para que pueda adjuntarle credenciales en su archivo settings.xml utilizando el elemento <servers> como lo haría para cualquier otro repositorio.
 
 El <url> proporciona la ubicación para desplegar. En el ejemplo anterior, copiamos al host www.mycompany.com usando la ruta /www/docs/project/ sobre el protocolo scp. Puede leer más sobre qué protocolos son compatibles en esta página . Si los subproyectos heredan la URL del sitio de un POM principal, agregarán automáticamente su <artifactId> para formar su ubicación de implementación efectiva.
@@ -245,7 +245,7 @@ Si desea generar el sitio e implementarlo de una vez, puede utilizar la fase sit
 mvn site-deploy
 ```
 
-###Puesta en escena de un sitio
+### Puesta en escena de un sitio
 Nota: Este objetivo está disponible en la versión 2.0-beta-5 o posterior del complemento del sitio.
 
 Para revisar / probar el sitio web generado antes de una implementación oficial, puede organizar el sitio en un directorio específico. Utilizará el elemento <distributionManagement> o la jerarquía del proyecto para vincular el proyecto y sus módulos.
@@ -277,7 +277,7 @@ Nota: desde la versión 2.3, se debe generar un sitio antes de ejecutar el site:
 
 Nota: Debido a un error en Wagon, la contraseña no siempre se recupera cuando ejecuta site:deploy. El error se ha solucionado, pero la versión de Wagon que usa el complemento del sitio está determinada por la versión de Maven que use. Las versiones 2.0.x actuales de Maven usan una versión donde este error todavía está presente.
 
-###Ejecutando un sitio
+### Ejecutando un sitio
 El complemento del sitio también se puede utilizar para iniciar el sitio en Jetty. Para hacer esto, ejecute:
 
 ```
