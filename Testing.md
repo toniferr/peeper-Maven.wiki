@@ -40,3 +40,56 @@ El complemento Failsafe se puede invocar llamando a la verifyfase del ciclo de v
 ```
 mvn verify`
 ```
+
+### Inclusiones y exclusiones de pruebas
+### Inclusiones
+De manera predeterminada, el complemento Failsafe incluirá automáticamente todas las clases de prueba con los siguientes patrones comodín:
+
+- "**/IT*.java" - incluye todos sus subdirectorios y todos los nombres de archivos Java que comienzan con "IT".
+- "**/*IT.java" - incluye todos sus subdirectorios y todos los nombres de archivos Java que terminan con "IT".
+- "**/*ITCase.java" - incluye todos sus subdirectorios y todos los nombres de archivos Java que terminan con "ITCase".
+
+Si las clases de prueba no siguen ninguna de estas convenciones de nomenclatura, configure el complemento Failsafe y especifique las pruebas que desea incluir.
+
+```
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.0.0-M5</version>
+        <configuration>
+          <includes>
+            <include>Sample.java</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+```
+
+### Exclusiones
+Hay ciertos momentos en que algunas pruebas hacen que la compilación falle. Excluirlos es una de las mejores soluciones para continuar con la compilación. Se pueden hacer exclusiones configurando la propiedad excludes del complemento.
+
+```
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.0.0-M5</version>
+        <configuration>
+          <includes>
+            <include>%regex[.*(Cat|Dog).*Test.*]</include>
+          </includes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+```
+
+Tenga en cuenta la sintaxis %regex[expr], donde exprestá la expresión real y el resto es solo envoltura. También tenga en cuenta lo siguiente sobre el uso de expresiones regulares:
+
+- Las coincidencias de expresiones regulares se realizan sobre *.classarchivos y no sobre *.javaarchivos
+- Las coincidencias de expresiones regulares se realizan a través de rutas que usan barras diagonales (" /") y no nombres de paquetes que usan puntos (" ."), por lo que " ." en pkg.*Slow.*.classes un metacarácter de expresiones regulares, que coincide con cualquier carácter, especialmente las barras diagonales (" /") que componen el camino. Las barras aquí están hacia adelante , incluso en Windows
+- El final .classse interpreta literalmente, y no como una expresión regular (" \.class" no funciona aquí)
