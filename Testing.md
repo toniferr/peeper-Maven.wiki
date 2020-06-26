@@ -1,7 +1,7 @@
 Unit Testing is completed by the Maven Surefire Plugin.
 
-Integration Testing is completed by the Maven Failsafe Plugin.
-Surefire / Failsafe support:
+Test de integración es completado con el Maven Failsafe Plugin:
+Soporte Surefire/Failsafe:
 - POJO tests
 - JUnit versions 3 -5
 - TestNG 
