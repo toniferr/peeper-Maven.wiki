@@ -38,7 +38,7 @@ Para usar el complemento Failsafe, debe agregar la siguiente configuración a su
 ```
 El complemento Failsafe se puede invocar llamando a la verifyfase del ciclo de vida de la compilación.
 ```
-mvn verify`
+mvn verify
 ```
 
 ### Inclusiones y exclusiones de pruebas
