@@ -93,3 +93,19 @@ Tenga en cuenta la sintaxis %regex[expr], donde exprestá la expresión real y e
 - Las coincidencias de expresiones regulares se realizan sobre *.classarchivos y no sobre *.javaarchivos
 - Las coincidencias de expresiones regulares se realizan a través de rutas que usan barras diagonales (" /") y no nombres de paquetes que usan puntos (" ."), por lo que " ." en pkg.*Slow.*.classes un metacarácter de expresiones regulares, que coincide con cualquier carácter, especialmente las barras diagonales (" /") que componen el camino. Las barras aquí están hacia adelante , incluso en Windows
 - El final .classse interpreta literalmente, y no como una expresión regular (" \.class" no funciona aquí)
+
+## JaCoCo Maven Plugin
+El complemento JaCoCo Maven requiere
+
+- Maven 3.0 o superior y
+- Java 1.5 o superior (para ambos, el tiempo de ejecución de Maven y el ejecutor de prueba).
+
+El complemento Maven se puede incluir en su compilación con la siguiente declaración. 
+
+```
+<plugin>
+  <groupId>org.jacoco</groupId>
+  <artifactId>jacoco-maven-plugin</artifactId>
+  <version>0.8.6-SNAPSHOT</version>
+</plugin>
+```
