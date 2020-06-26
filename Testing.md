@@ -1,7 +1,7 @@
-Unit Testing is completed by the Maven Surefire Plugin.
+**Test unitario** es completado por el **Maven Surefire Plugin**.
+**Test de integración** es completado con el **Maven Failsafe Plugin**.
 
-Test de integración es completado con el Maven Failsafe Plugin:
-Soporte Surefire/Failsafe:
+Soporte Surefire/Failsafe por diferentes proveedores de pruebas:
 - POJO tests
 - JUnit versions 3 -5
 - TestNG 
@@ -10,6 +10,7 @@ Los proveedores están disponibles por la inclusión de las dependencias apropia
 
 Tenga en cuenta que cualquier integración normal de Surefire funciona de manera idéntica sin importar qué proveedores estén en uso, por lo que aún puede producir un informe Cobertura y un informe de resultados Surefire en el sitio web de su proyecto para sus pruebas TestNG, por ejemplo.
 
-El proveedor POJO anterior le permite escribir pruebas que no dependen de JUnit y TestNG. Se comporta de la misma manera, ejecutando todos los métodos test* que son públicos en la clase, pero no se requiere la dependencia de la API. Para realizar aserciones, se puede usar la palabra clave assert.
+**POJO**
+El proveedor POJO anterior le permite escribir pruebas que no dependen de JUnit y TestNG. Se comporta de la misma manera, ejecutando todos los métodos **test*** que son públicos en la clase, pero no se requiere la dependencia de la API. Para realizar aserciones, se puede usar la palabra clave assert.
 
 Todos los proveedores admiten las configuraciones de parámetros de Surefire Plugin. Sin embargo, hay opciones adicionales disponibles si está ejecutando pruebas TestNG (incluso si está usando TestNG para ejecutar sus pruebas JUnit, lo que ocurre de manera predeterminada si ambas están presentes en Surefire).
