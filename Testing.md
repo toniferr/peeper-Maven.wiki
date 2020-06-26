@@ -109,3 +109,33 @@ El complemento Maven se puede incluir en su compilación con la siguiente declar
   <version>0.8.6-SNAPSHOT</version>
 </plugin>
 ```
+
+## SpotBugs Maven
+
+SpotBugs es un programa para encontrar errores en los programas Java. Busca instancias de "patrones de errores": instancias de código que probablemente sean errores.
+
+Para usar SpotBugs, necesita un entorno de tiempo de ejecución compatible con Java versión 1.8 o posterior. SpotBugs es independiente de la plataforma y se sabe que se ejecuta en plataformas GNU / Linux, Windows y MacOS X.
+
+Debe tener al menos 512 MB de memoria para usar SpotBugs. Para analizar proyectos muy grandes, se puede necesitar más memoria.
+
+SpotBugs está construido por JDK8 y se ejecuta en JRE8 y versiones más recientes.
+
+SpotBugs puede escanear bytecode (archivos de clase) generados por JDK8 y versiones más recientes. Sin embargo, el soporte para Java 11 y versiones posteriores aún es experimental. Visite el rastreador de problemas para encontrar problemas conocidos.
+
+SpotBugs no admite bytecode (archivos de clase) generados por JDK obsoletos, como 10, 9, 7 y versiones anteriores.
+
+```
+<plugin>
+  <groupId>com.github.spotbugs</groupId>
+  <artifactId>spotbugs-maven-plugin</artifactId>
+  <version>4.0.4</version>
+  <dependencies>
+    <!-- overwrite dependency on spotbugs if you want to specify the version of spotbugs -->
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs</artifactId>
+      <version>4.0.6</version>
+    </dependency>
+  </dependencies>
+</plugin>
+```
