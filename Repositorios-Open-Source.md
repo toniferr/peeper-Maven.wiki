@@ -39,15 +39,15 @@ Sonatype - Repositorio almacén utilizado para publicar artefactos a Maven Centr
 - URL: https://maven.oracle.com/
 
 Oracle aloja un repositorio Maven para artefactos relacionados con Oracle
-• El repositorio de Oracle Maven requiere autenticación
-• Se necesita una cuenta Oracle
+- El repositorio de Oracle Maven requiere autenticación
+- Se necesita una cuenta Oracle
 
-Configuracion
-• Introducir Maven Master Password
-• Encriptar la contraseña de la cuenta Oracle
-• Configurar las configuraciones de Oracle de seguridad en settings.xml
-• Maven Wagon - Documentación Oracle se refiere a usar Maven Wagon 2.8 o más alto
-• Pasos no son requeridos con Maven 3.2.5 o más alto
+### Configuracion
+- Introducir Maven Master Password
+- Encriptar la contraseña de la cuenta Oracle
+- Configurar las configuraciones de Oracle de seguridad en settings.xml
+- Maven Wagon - Documentación Oracle se refiere a usar Maven Wagon 2.8 o más alto
+  - Pasos no son requeridos con Maven 3.2.5 o más alto
 
 ## Spring Framework
 - De Pivotal, compañía que da soporte a Spring Framework
