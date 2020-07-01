@@ -42,6 +42,8 @@ Oracle aloja un repositorio Maven para artefactos relacionados con Oracle
 - El repositorio de Oracle Maven requiere autenticación
 - Se necesita una cuenta Oracle
 
+https://docs.oracle.com/middleware/1213/core/MAVEN/config_maven_repo.htm#MAVEN9010
+
 ### Configuracion
 - Introducir Maven Master Password
 - Encriptar la contraseña de la cuenta Oracle
