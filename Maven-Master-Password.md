@@ -33,3 +33,52 @@ Almacene esta contraseña en el ${user.home}/.m2/settings-security.xml; debería
   <master>{jSMOWnoPFgsHVpMvz5VrIt5kRbzGpI8u+9EF1iFQyJQ=}</master>
 </settingsSecurity>
 ```
+
+## Configuracion server
+Usar la siguiente línea de comando:
+```
+mvn --encrypt-password <password>
+```
+Nota: al igual que --encrypt-master-passwor del argumento de la contraseña ya no se debe usar desde Maven 3.2.1.
+
+Este comando produce una versión encriptada, algo así como:
+**{COQLCE6DU6GtcS5P =}**
+Cópielo y péguelo en la sección de servidores de su settings.xmlarchivo. Esto se verá así:
+```
+<settings>
+...
+  <servers>
+...
+    <server>
+      <id>my.server</id>
+      <username>foo</username>
+      <password>{COQLCE6DU6GtcS5P=}</password>
+    </server>
+...
+  </servers>
+...
+</settings>
+```
+Tenga en cuenta que la contraseña puede contener cualquier información fuera de las llaves, de modo que lo siguiente seguirá funcionando:
+```
+<settings>
+...
+  <servers>
+...
+    <server>
+      <id>my.server</id>
+      <username>foo</username>
+      <password>Oleg reset this password on 2009-03-11, expires on 2009-04-11 {COQLCE6DU6GtcS5P=}</password>
+    </server>
+...
+  </servers>
+...
+</settings>
+```
+
+Luego puede usar, desplegar plugin, para escribir en este servidor:
+```
+mvn deploy:deploy-file -Durl=https://maven.corp.com/repo \
+                       -DrepositoryId=my.server \
+                       -Dfile=your-artifact-1.0.jar \
+```
