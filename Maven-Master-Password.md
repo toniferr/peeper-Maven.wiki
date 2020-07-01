@@ -15,6 +15,7 @@ La solución implementada agrega las siguientes capacidades:
 - las entradas del servidor en settings.xml tienen contraseñas y/o frases de contraseña del almacén de claves cifradas
   - por ahora: esto se realiza a través de la CLI después de que la contraseña maestra se haya creado y almacenado en la ubicación adecuada
 
+## Creación de master password 
 
 ```
 mvn --encrypt-master-password <password>
