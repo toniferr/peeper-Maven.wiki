@@ -20,7 +20,7 @@
 ## Maven Release Plugin Goals
 
 **Prepare Release**
-- Comprueba no uncommitted changes
+- Comprueba cambios no comiteados
 - Comprueba no snapshots
 - Actualiza la release version
 - Corre Tests
@@ -55,3 +55,26 @@
 ```
 mvn release:update-versions -DautoVersionSubmodules=true
 ```
+
+## Maven SCM Plugin
+- **SCM**: gestión de configuración de software o gestión de control de fuente
+- Se está utilizando para interactuar con el SCM del proyecto
+- Admite la mayoría de los SCM principales
+- EEs compatible con: Git, CVS, Subversion, TFS, Mercurial, Perforce y otros.
+- Las habilidades exactas varían según el SCM
+- El SCM se define en la sección SCM del POM
+- El elemento "connection" define la URL leída
+- El elemento "developerConnection" define la url de escritura.
+- La URL tiene el prefijo ‘scm: [proveedor scm]: [URL SCM]’
+- Ejemplo: scm: git: git@github.com:toniferr/eurosnovos.git
+- El elemento de etiqueta define que el proyecto de etiqueta está debajo (predeterminado en HEAD)
+- El elemento url define la URL del repositorio público.
+
+### Git Hub Authentication
+- Depende de como clonas desde GitHub - HTTPS or SSH
+  - HTTPS:
+    - Introducir propiedad ‘project.scm.id'
+    - Instalar las credenciales del servidor en settings.xml
+  - SSH:
+    - Ninguna coknfiguración necesaria, credenciales SSH serán usadas
+    - Note: SSH está solo disponible OSX, Linux, and Windows ‘bash’ environments
