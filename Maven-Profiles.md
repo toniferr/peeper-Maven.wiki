@@ -76,3 +76,14 @@ mvn package -P -<profile-1>,-<profile-2>
   - resources
   - testResources
   - finalName
+
+## Vista de Profiles activos
+- Command: 
+```
+mvn help:active-profiles
+```
+- Note should be used with relevant CLI options
+```
+mvn help:active-profiles -P <profile-1>
+```
+- would show profile-1 active
