@@ -1,57 +1,57 @@
-- The Maven Release Plugin can be used to release versions of your project.
-- High level release process:
+- El Maven Release Plugin puede ser usado para release versiones en tu proyecto:
+- Procesos de release:
   1. Version 1.0.0-SNAPSHOT
   2. Version 1.0.0
   3. Version 1.0.1-SNAPSHOT
 
 
 **Snapshots** 
-- are considered development versions and source changes are not closely tracked
+- Son considerados versiones de desarrollo y los cambios en la fuente no se siguen de cerca
 
 
 **Releases** 
-- are formal releases of a software project.
-  - Source code should be tracked
-  - Auditors in some industries will require source code of a release to be tracked
-  - You should be able to re-create the released artifact from your SCM
-  - Best practice is to tag SCM with release
-    - Allows you to definitively know what is in the ‘release’
+- Son release formales de un proyecto software
+  - Código fuente debería ser tracked
+  - Auditores en algunas industrias requerirán código fuente de un release para ser tracked
+  - Debería poder volver a crear el artefacto lanzado desde su SCM
+  - Mejores prácticas es un tag SCM con release
+    - Le permite saber definitivamente qué hay en la "versión"
 
 ## Maven Release Plugin Goals
+
 **Prepare Release**
-- Check no uncommitted changes
-- Check no snapshots
-- Update to release version
-- Run Tests
-- Tag in SCM
-- Next Snapshot version
+- Comprueba no uncommitted changes
+- Comprueba no snapshots
+- Actualiza la release version
+- Corre Tests
+- Etiqueta en SCM
+- Próxima Snapshot version
 - Commit
 
 **Perform Release**
-- Checkout of SCM with SCM tag
+- Comprobación de SCM con SCM tag
 - Run release goals
 - default deploy site deploy
 - Remove release files
 - Checkout of SCM master
 
 ## Release Rollback
-- Typically used if errors have occurred in release:prepare goal
-  - Will revert POMs back to pre-release state
-  - SCM Tag may be removed
-    - Tag removal is not fully implemented (depends on SCM)
-    - SourceTree is a handy tool for GIT
-  - Will not work if goal release:clean has been run
+- Típicamente utilizada si se han producido errores en release:prepare goal
+  - Revertirá POMs back a un estado pre-release
+  - SCM Tag será removed
+    - La eliminación de etiquetas no está completamente implementada (depende de SCM)
+    - SourceTree es una herramienta para GIT
+  - No funcionará si goal release:clean ha sido utilizado
 
 ## Clean Release
-- Cleans up release files
-  - removes release.properties
-  - removes any backup POMs
-- Normally removed with release:perform
+- Limpia archivos de release
+  - elimina release.properties
+  - elimina cualquier backup POMs
+- Normalmente eliminado con release:perform
 
-## Update POM Versions
-- Goal can be used to update POM versions in multi-model projects
-- Handy tool if default release process does not meet your needs
-- Not shown in course
+## Actualizar versiones POM 
+- Objetivo puede ser usado para actualizar versiones POM en proyectos multi-modulos
+- Herramienta práctica si el proceso de lanzamiento predeterminado no satisface sus necesidades
 ```
 mvn release:update-versions -DautoVersionSubmodules=true
 ```
