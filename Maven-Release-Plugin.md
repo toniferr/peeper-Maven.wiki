@@ -17,6 +17,24 @@
   - Mejores prácticas es un tag SCM con release
     - Le permite saber definitivamente qué hay en la "versión"
 
+```
+mvn release:prepare
+```
+Crea tag y publica versión
+```
+mvn release:perform
+```
+Publica versión en repositorio
+```
+mvn release:prepare -DdryRun=true
+```
+Muestra como queda el proyecto con el release (no realiza el prepare)
+```
+mvn release:clean
+```
+Limpia acción realizada
+
+
 ## Maven Release Plugin Goals
 
 **Prepare Release**
