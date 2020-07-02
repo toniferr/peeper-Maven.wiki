@@ -30,10 +30,10 @@
 
 **Perform Release**
 - Comprobación de SCM con SCM tag
-- Run release goals
+- Corre release goals
 - default deploy site deploy
-- Remove release files
-- Checkout of SCM master
+- Elimina los archivos release
+- Comprobación de SCM master
 
 ## Release Rollback
 - Típicamente utilizada si se han producido errores en release:prepare goal
